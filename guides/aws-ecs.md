@@ -437,9 +437,10 @@ Reference in `task-definition.json`:
 You must also grant the execution role permission to read SSM parameters:
 
 ```bash
-aws iam attach-role-policy \
+aws iam put-role-policy \
   --role-name ecsTaskExecutionRole \
-  --policy-arn arn:aws:iam::aws:policy/AmazonSSMReadOnlyAccess
+  --policy-name read-my-app-parameters \
+  --policy-document '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":"ssm:GetParameters","Resource":"arn:aws:ssm:us-east-1:<ACCOUNT_ID>:parameter/my-app/*"}]}'
 ```
 
 ---
@@ -750,12 +751,36 @@ aws ecr get-login-password --region $AWS_REGION | \
 
 **Fix:**
 
-Ensure your IAM user/role has these policies attached:
+Run the one-time setup commands in this guide with your own administrator credentials. The user or role whose credentials go into GitHub only pushes and deploys, so give it this policy instead of `*FullAccess` managed policies (replace `<ACCOUNT_ID>`):
 
-- `AmazonECS_FullAccess` (for ECS operations)
-- `AmazonEC2ContainerRegistryFullAccess` (for ECR push/pull)
-- `ElasticLoadBalancingFullAccess` (for ALB)
-- `AmazonSSMReadOnlyAccess` (for secrets in Parameter Store)
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Effect": "Allow", "Action": "ecr:GetAuthorizationToken", "Resource": "*" },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ecr:BatchCheckLayerAvailability",
+        "ecr:BatchGetImage",
+        "ecr:CompleteLayerUpload",
+        "ecr:GetDownloadUrlForLayer",
+        "ecr:InitiateLayerUpload",
+        "ecr:PutImage",
+        "ecr:UploadLayerPart"
+      ],
+      "Resource": "arn:aws:ecr:us-east-1:<ACCOUNT_ID>:repository/my-ecs-app"
+    },
+    { "Effect": "Allow", "Action": ["ecs:DescribeTaskDefinition", "ecs:RegisterTaskDefinition"], "Resource": "*" },
+    {
+      "Effect": "Allow",
+      "Action": ["ecs:DescribeServices", "ecs:UpdateService"],
+      "Resource": "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/my-app-cluster/my-ecs-app-service"
+    },
+    { "Effect": "Allow", "Action": "iam:PassRole", "Resource": "arn:aws:iam::<ACCOUNT_ID>:role/ecsTaskExecutionRole" }
+  ]
+}
+```
 
 For the ECS task execution role specifically:
 
@@ -765,9 +790,10 @@ aws iam attach-role-policy \
   --policy-arn arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy
 
 # If using SSM secrets:
-aws iam attach-role-policy \
+aws iam put-role-policy \
   --role-name ecsTaskExecutionRole \
-  --policy-arn arn:aws:iam::aws:policy/AmazonSSMReadOnlyAccess
+  --policy-name read-my-app-parameters \
+  --policy-document '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":"ssm:GetParameters","Resource":"arn:aws:ssm:us-east-1:<ACCOUNT_ID>:parameter/my-app/*"}]}'
 ```
 
 ### Problem: Container logs are empty in CloudWatch

@@ -878,7 +878,7 @@ jobs:
      pages: write
      id-token: write
    ```
-2. **Repository Settings:** Go to Settings > Actions > General > Workflow permissions. Select "Read and write permissions."
+2. **Token permissions:** add a `permissions:` block to the job with only what it needs (for example `contents: read` plus `pull-requests: write` to comment on a PR). Leave the repository-wide Workflow permissions setting on read-only.
 3. **AWS:** Verify the IAM role has the required permissions (ECR push, ECS deploy).
 4. **Fly.io:** Regenerate the API token and update the secret.
 
@@ -888,9 +888,9 @@ jobs:
 
 **Explanation:** This is intentional. GitHub does not expose secrets to fork PRs to prevent secret exfiltration.
 
-**Workaround for tests (not deploy):**
-- Use `pull_request_target` event (runs in the context of the base repo, has access to secrets).
-- Only use `pull_request_target` for safe operations (linting, testing). NEVER use it to run arbitrary code from the PR.
+**Do not work around it with `pull_request_target` for tests:**
+- `pull_request_target` runs with your secrets and a read/write token. Checking out the PR and then installing, linting, building or testing it runs the contributor's code, which can steal both.
+- Use it only for jobs that never check out or run PR code, such as adding labels or comments. See [Securely using pull_request_target](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target).
 
 **Best approach:** Fork PRs should run tests without secrets (use mock/test databases). Deployment should only happen after merge to `main`.
 

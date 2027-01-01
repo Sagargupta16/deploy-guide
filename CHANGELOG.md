@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.3.2] - 2027-01-01
+
+- Security: `guides/ci-cd-templates.md` and `guides/environment-variables.md` no longer suggest `pull_request_target` for linting or testing fork PRs, which runs the contributor's code with your secrets
+- Security: the Neon, DigitalOcean and Railway Node examples no longer turn off TLS certificate verification (`rejectUnauthorized: false`)
+- Security: the Docker Compose examples publish database ports on `127.0.0.1` only, and `frameworks/farm.md` and `guides/hetzner.md` add a `.dockerignore` so `.env` stays out of the image
+- Security: `guides/aws-ecs.md` replaces `*FullAccess` and account-wide Parameter Store access with policies scoped to the app
+- Security: say what `0.0.0.0/0` on MongoDB Atlas means in the MERN and FARM guides, correct the note on Render's outbound IPs, and stop advising repository-wide read and write workflow permissions
+- Security: the freshness and link check workflows grant `issues: write` to their job only
+
 ## [1.3.1] - 2026-10-24
 
 - Security: override vite to 6.4.5 in `pnpm-workspace.yaml`. vitepress 1.6.4, the latest stable, pins vite ^5, and vite 5.x has no fix for GHSA-fx2h-pf6j-xcff, GHSA-v6wh-96g9-6wx3 or GHSA-4w7w-66w2-5vf9; vite 6.4 also moves esbuild from 0.21.5 to 0.25.12 (GHSA-67mh-4wv8-2f99). The site builds and the dev server renders the same pages

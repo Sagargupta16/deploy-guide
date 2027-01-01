@@ -491,8 +491,8 @@ railway logs
 ```js
 // Node.js
 const pool = new pg.Pool({
+  // ${{Postgres.DATABASE_URL}} stays on Railway's private network, which is already encrypted
   connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false },
 });
 ```
 

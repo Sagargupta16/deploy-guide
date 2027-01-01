@@ -40,6 +40,8 @@ Follow the [MongoDB Atlas guide](../guides/mongodb-atlas.md) to:
 3. Whitelist all IPs (`0.0.0.0/0`) for Render access
 4. Copy your connection string
 
+> **Note:** `0.0.0.0/0` lets anyone on the internet try to sign in, so the database password is then what protects your data. Use a long, generated one.
+
 Your connection string looks like:
 
 ```
@@ -593,7 +595,7 @@ services:
   mongodb:
     image: mongo:8
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017" # this machine only
     volumes:
       - mongo_data:/data/db
     healthcheck:
@@ -641,6 +643,14 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+```
+
+Create `server/.dockerignore`, so that `COPY . .` does not copy your connection string into the image:
+
+```
+.env
+venv/
+__pycache__/
 ```
 
 Create `client/Dockerfile`:

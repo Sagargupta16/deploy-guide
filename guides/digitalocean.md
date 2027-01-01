@@ -372,9 +372,12 @@ envs:
 ```js
 import pg from 'pg';
 
+// CA_CERT: add `- key: CA_CERT` with `value: ${db.CA_CERT}` to your app spec
+const url = new URL(process.env.DATABASE_URL);
+url.searchParams.delete('sslmode'); // sslmode in the URL would replace the ssl object
 const pool = new pg.Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false }
+  connectionString: url.toString(),
+  ssl: { ca: process.env.CA_CERT }
 });
 
 const result = await pool.query('SELECT NOW()');
@@ -609,9 +612,12 @@ instance_size_slug: apps-s-1vcpu-1gb   # 1 GB memory instead of 512 MB
 
 ```js
 // Node.js
+// CA_CERT: add `- key: CA_CERT` with `value: ${db.CA_CERT}` to your app spec
+const url = new URL(process.env.DATABASE_URL);
+url.searchParams.delete('sslmode'); // sslmode in the URL would replace the ssl object
 const pool = new pg.Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false }
+  connectionString: url.toString(),
+  ssl: { ca: process.env.CA_CERT }
 });
 ```
 
