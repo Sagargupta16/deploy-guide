@@ -257,6 +257,14 @@ EXPOSE 3000
 CMD ["node", "server.js"]
 ```
 
+`.dockerignore`, so that `COPY . .` does not copy your secrets (the `.env` file below) into the image:
+
+```
+.env
+.git
+node_modules
+```
+
 `compose.yaml`:
 
 ```yaml

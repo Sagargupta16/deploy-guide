@@ -36,6 +36,8 @@ Follow the [MongoDB Atlas guide](../guides/mongodb-atlas.md) to:
 3. Whitelist all IPs (`0.0.0.0/0`)
 4. Copy your connection string
 
+> **Note:** `0.0.0.0/0` lets anyone on the internet try to sign in, so the database password is then what protects your data. Use a long, generated one.
+
 Your connection string looks like:
 
 ```

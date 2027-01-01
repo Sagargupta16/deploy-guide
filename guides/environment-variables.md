@@ -631,4 +631,4 @@ For standalone scripts, pass the file on the command line: `tsx --env-file=.env.
 
 **Explanation:** This is a security feature. GitHub Actions does not expose secrets to workflows triggered by pull requests from forks (to prevent malicious PRs from exfiltrating secrets).
 
-**Workaround:** Use the `pull_request_target` event instead of `pull_request`, but be extremely careful as this runs with write permissions. Only use it for trusted operations, never to run arbitrary code from the fork.
+**Fix:** Keep `pull_request` for builds and tests, and give them mock values or a throwaway database. Do not switch to `pull_request_target` for them: it runs with your secrets and a write token, and installing or testing the PR's code hands both to its author. Use it only for jobs that never check out or run PR code (labels, comments). See [Securely using pull_request_target](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target).

@@ -306,7 +306,7 @@ services:
   mongo:
     image: mongo:8
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017" # this machine only
     volumes:
       - mongo_data:/data/db
     healthcheck:
@@ -342,7 +342,7 @@ services:
   db:
     image: postgres:18-alpine
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432" # this machine only
     environment:
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
@@ -397,7 +397,7 @@ services:
   mongo:
     image: mongo:8
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017" # this machine only
     volumes:
       - mongo_data:/data/db
     healthcheck:
@@ -409,7 +409,7 @@ services:
   redis:
     image: redis:8-alpine
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379" # this machine only
     volumes:
       - redis_data:/data
     healthcheck:

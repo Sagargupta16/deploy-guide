@@ -47,7 +47,7 @@ You can also manage users later at **Database Access** in the left sidebar.
 3. For development, click **Allow Access from Anywhere** (`0.0.0.0/0`)
 4. Click **Confirm**
 
-> **For production:** Instead of allowing all IPs, whitelist only your deployment platform's IP ranges. For Render, use `0.0.0.0/0` since Render uses dynamic IPs on the free tier.
+> **For production:** Instead of allowing all IPs, whitelist only your deployment platform's IP ranges. Render lists a service's [outbound IP ranges](https://render.com/docs/outbound-ip-addresses) under **Connect** > **Outbound**. Where you have to use `0.0.0.0/0`, the database password is what protects your data, so use a long, generated one.
 
 ---
 

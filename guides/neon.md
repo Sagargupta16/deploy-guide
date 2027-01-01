@@ -199,7 +199,7 @@ const { Pool } = pg;
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false },
+  ssl: true, // verifies Neon's certificate
 });
 
 // Create
@@ -233,7 +233,7 @@ import pg from 'pg';
 const { Pool } = pg;
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false },
+  ssl: true, // verifies Neon's certificate
 });
 
 const app = express();
@@ -377,7 +377,7 @@ engine = create_engine(DATABASE_URL)
 // Node.js pg -- add ssl option
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false },
+  ssl: true, // verifies Neon's certificate
 });
 ```
 
@@ -394,7 +394,7 @@ const pool = new Pool({
 // Node.js pg
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false },
+  ssl: true, // verifies Neon's certificate
   max: 10,
   connectionTimeoutMillis: 10000,
 });
